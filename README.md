@@ -2,6 +2,16 @@
 
 Academic ASIC implementation of a 128-bit AES encryption core targeting a **10 ns clock (100 MHz)** on **GPDK045**. The project covers Verilog RTL, functional verification, Yosys synthesis, static timing analysis and Cadence Innovus physical design.
 
+## Technical walkthrough
+
+| Chapter | Browse on GitHub |
+| --- | --- |
+| [RTL and verification](docs/RTL-VERIFICATION.md) | Datapath diagrams, seven module test screenshots, controller and regression output, top-level waveform |
+| [Synthesis and pre-layout STA](docs/SYNTHESIS-STA.md) | Yosys/ABC steps, mapped cell counts, constraints, setup/hold paths and DRV reports |
+| [Physical design walkthrough](docs/PHYSICAL-DESIGN.md) | Innovus stages 00–13, including floorplan, power, CTS, routing, ECO and the final checks |
+| [Timing reports and implementation notes](docs/TIMING-REPORTS.md) | Readable pre-CTS, CTS, post-CTS and final timing reports, with fixes documented during implementation |
+
+[All 59 report figures](docs/images/index.md) · [Original report](docs/original/report.docx) · [Original presentation](docs/original/presentation.pptx)
 
 ![Routed AES-128 layout from the original project report](docs/images/routed-layout.png)
 
