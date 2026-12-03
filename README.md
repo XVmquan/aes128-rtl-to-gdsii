@@ -2,8 +2,6 @@
 
 Academic ASIC implementation of a 128-bit AES encryption core targeting a **10 ns clock (100 MHz)** on **GPDK045**. The project covers Verilog RTL, functional verification, Yosys synthesis, static timing analysis and Cadence Innovus physical design.
 
-**Nguyen Minh Quan (HCMUS) · July 2026**  
-**My contributions:** synthesis, static timing analysis and physical design. This is a team project; see [credits and source provenance](docs/PROVENANCE.md).
 
 ![Routed AES-128 layout from the original project report](docs/images/routed-layout.png)
 
