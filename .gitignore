@@ -1,0 +1,34 @@
+# Cadence/local files
+.cadence/
+.git_broken_*
+innovus.log
+innovus.cmd
+scripts/setup_cadence_license.sh
+
+# Generated simulation files
+sim/
+*.vvp
+
+# Generated EDA databases
+synthesis/work/
+sta/checkpoints/
+sta/logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Physical-design runtime databases and temporary outputs
+innovus.log*
+innovus.cmd*
+innovus.logv*
+checkDesign/
+timingReports/
+aes_top.conn.rpt*
+aes_top.geom.rpt*
+physical_design_gpdk045/checkpoints/
+physical_design_gpdk045/logs/
+physical_design_gpdk045/checkDesign/
+physical_design_gpdk045/timingReports/

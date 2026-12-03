@@ -1,0 +1,20 @@
+=== tb_addroundkey ===
+PASS: addroundkey
+=== tb_shiftrows ===
+PASS: shiftrows
+=== tb_mixcolumns ===
+PASS: mixcolumns
+=== tb_key_expansion ===
+PASS: key_expansion
+=== tb_subbytes ===
+PASS: subbytes
+=== tb_round ===
+PASS: aes_round normal round
+=== tb_sbox_basic ===
+PASS: sbox basic vectors
+=== ALL UNIT TESTS PASSED ===
+GLS_PASS ciphertext=69c4e0d86a7b0430d8cdb78070b4c55a
+Functional gate-level simulation: synthesis/netlist/aes_top_netlist.v
+GLS_PASS ciphertext=69c4e0d86a7b0430d8cdb78070b4c55a
+Functional gate-level simulation: physical_design_gpdk045/results/netlist/aes_top_postroute_10ns.v
+GLS_PASS ciphertext=69c4e0d86a7b0430d8cdb78070b4c55a

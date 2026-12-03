@@ -1,0 +1,25 @@
+name: AES functional verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Run module and top-level tests
+        run: |
+          bash scripts/run_unit_tests.sh
+          bash -o pipefail run_sim.sh
+      - name: Check supplied functional gate-level netlists
+        run: |
+          iverilog -g2012 -s tb_aes_top -o sim/synthesis-gls.vvp library/verilog/gpdk045_cells_func.v synthesis/netlist/aes_top_netlist.v tb/tb_aes_top.v
+          vvp sim/synthesis-gls.vvp
+          iverilog -g2012 -s tb_aes_top -o sim/postroute-gls.vvp library/verilog/gpdk045_cells_func.v physical_design_gpdk045/results/netlist/aes_top_postroute_10ns.v tb/tb_aes_top.v
+          vvp sim/postroute-gls.vvp
